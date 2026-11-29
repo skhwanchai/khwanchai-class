@@ -251,7 +251,8 @@ function build(termName){
  courses.sort((a,b)=>a.dn-b.dn||String(a.start).localeCompare(String(b.start)));
  const all=[];
  for(const c of courses){c.key=c.code+'-'+c.sec;c.time=`${c.start}–${c.end}`;c.ss=[];
-  for(let w=1;w<=nW;w++){const d=add(mon,(w-1)*7+c.dn-1);if(d<st||d>en)continue;const k=iso(d);
+  const cf0=pd(c.first),cl0=pd(c.last),lo=cf0&&cf0>st?cf0:st,hi=cl0&&cl0<en?cl0:en;
+  for(let w=1;w<=nW;w++){const d=add(mon,(w-1)*7+c.dn-1);if(d<lo||d>hi)continue;const k=iso(d);
    const x=cx.find(x=>iso(x.d)===k&&match(x,c));
    let type='class',why='เรียนตามปกติ';
    if(hol.has(k)){type='holiday';why=hol.get(k)}
@@ -265,7 +266,8 @@ function build(termName){
   const off=c.ss.filter(s=>s.type==='holiday'||s.type==='cancel');
   c.st={done:c.ss.filter(s=>s.past&&(s.type==='class'||s.type==='makeup')).length,
    plan:c.ss.filter(s=>s.type==='class'||s.type==='makeup').length,
-   off:off.length,mk:c.ss.filter(s=>s.type==='makeup').length,wait:off.filter(s=>!s.mk).length}}
+   off:off.length,mk:c.ss.filter(s=>s.type==='makeup').length,wait:off.filter(s=>!s.mk).length};
+  const tg=parseInt(c.sessions,10);if(tg>0){c.st.wait=Math.max(0,tg-c.st.plan);c.st.tg=tg}}
  all.sort((a,b)=>a.startAt-b.startAt);
  const g=new Map();
  for(const s of all.filter(s=>s.type==='holiday'||s.type==='cancel')){const id=s.k+s.why;if(!g.has(id))g.set(id,{k:s.k,d:s.d,type:s.type,why:s.why,items:[]});g.get(id).items.push(s)}
@@ -329,7 +331,7 @@ function vDash(){
  ${fbar()}<section class="card">${cs.map(c=>`<div class="crow"><div><div class="dt">${esc(c.code)}</div><div style="margin-top:6px">${esc(c.name)}</div><div class="meta">กลุ่ม ${esc(c.sec)} · ${esc(DNAME[c.dn])} <span class="mono">${esc(c.time)}</span></div></div>
  <div><div class="dots">${row(c.ss)}</div>
  <div class="dinfo" id="i-${esc(c.key)}" aria-live="polite"></div>
- <div class="stats"><span>เรียนแล้ว <b>${c.st.done}/${c.st.plan}</b></span><span>หยุด/งด <b>${c.st.off}</b></span><span>ชดเชย <b>${c.st.mk}</b></span>${c.st.wait?`<span class="warn">รอประกาศสอนชดเชย <b>${c.st.wait}</b> ครั้ง</span>`:''}</div></div></div>`).join('')||'<p class="empty">ยังไม่มีรายวิชาในภาคเรียนนี้</p>'}</section>
+ <div class="stats"><span>เรียนแล้ว <b>${c.st.done}/${c.st.tg||c.st.plan}</b></span><span>หยุด/งด <b>${c.st.off}</b></span><span>ชดเชย <b>${c.st.mk}</b></span>${c.st.wait?`<span class="warn">รอประกาศสอนชดเชย <b>${c.st.wait}</b> ครั้ง</span>`:''}</div></div></div>`).join('')||'<p class="empty">ยังไม่มีรายวิชาในภาคเรียนนี้</p>'}</section>
  <section class="card" style="margin-top:20px"><div class="lbl">วันหยุดและงดคลาสทั้งภาคเรียน</div>
  ${offs.length?`<table class="stack" style="margin-top:8px"><thead><tr><th>วันที่</th><th>เหตุ</th><th>วิชาที่หยุด</th><th>สอนชดเชย</th></tr></thead><tbody>${offs.map(o=>`<tr><td class="n">${esc(fmtL(o.d))}</td><td><span class="tag ${o.type==='cancel'?'r':'k'}">${o.type==='cancel'?'งดคลาส':'วันหยุด'}</span> ${esc(o.why)}</td><td>${o.items.map(s=>`${esc(s.c.code)}·${esc(s.c.sec)}`).join(', ')}</td><td>${o.items.map(s=>s.mk?`<span class="mono">${esc(s.c.sec)}</span> ${esc(fmtL(s.mk.d))} <span class="mono">${esc(s.mk.time)}</span>`:`<span class="warn">${esc(s.c.sec)} รอประกาศ</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">ไม่มีวันหยุดที่ตรงกับวันเรียน</p>'}</section>`}
 
