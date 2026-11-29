@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเรียน อ.ขวัญใจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, instrument-like: a phone OS for one teacher's classes
+   IDEA: the Nothing Glyph interface: a semester read as a dot-matrix of lights
+   PICTURE: each course is a row of dots, one per week: lit, dim, red or ringed
+   COLOUR and TYPE: grey-white or pure black, one signal red; Doto numerals, Space Mono labels, IBM Plex Sans Thai body
+   LAYOUT: widget cards on a dotted ground, pill nav, 1240px max, stacks under 720px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ECECEC,#000);--card:light-dark(#fff,#111);--ink:light-dark(#0b0b0b,#f2f2f2);
+--mute:light-dark(#6a6a6a,#8c8c8c);--line:light-dark(#dadada,#262626);--off:light-dark(#d3d3d3,#2c2c2c);
+--grid:light-dark(#cfcfcf,#1c1c1c);--red:light-dark(#d71921,#ff2a33);--soft:light-dark(#f5f5f5,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(var(--grid) 1px,transparent 1.3px);background-size:18px 18px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,14px)}
+.mono,.lbl{font-family:'Space Mono','IBM Plex Sans Thai',monospace}
+.lbl{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;line-height:1.3}
+.dt{font-family:'Doto',monospace;font-weight:900;letter-spacing:.02em;line-height:1}
+.rd{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:3px solid var(--red)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px 8px;flex-wrap:wrap}
+.brand{text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.brand .b1{font:900 28px/1 'Doto',monospace;letter-spacing:.06em}.brand .b1 i{color:var(--red);font-style:normal}
+.brand .b2{font-size:13px;color:var(--mute)}
+.termbox{display:flex;align-items:center;gap:10px}
+select{font:500 16px 'Space Mono','IBM Plex Sans Thai',monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 36px 0 16px;min-height:44px;appearance:none;
+background-image:radial-gradient(circle,var(--red) 3px,transparent 3.5px);background-repeat:no-repeat;background-position:right 14px center;background-size:10px 10px}
+.nav{display:flex;gap:8px;padding-block:6px 12px;overflow-x:auto;scrollbar-width:none}
+.nav a,.pill{flex:none;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font:500 15px 'IBM Plex Sans Thai',sans-serif;color:var(--ink);cursor:pointer}
+.nav a[aria-current=page],.pill.on{background:var(--red);color:#fff;border-color:var(--red)}
+.pill:focus-visible,.nav a:focus-visible,select:focus-visible,.d:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button{font:inherit;color:inherit}
+/* layout */
+main{padding-block:20px 40px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}.head h1::after{content:".";color:var(--red)}h2{font-size:22px}h3{font-size:19px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:8px 0 18px}
+.sub{color:var(--mute);margin:6px 0 0}
+/* hero */
+.hero{display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-height:300px}
+.clock{font:900 clamp(72px,13vw,148px)/.9 'Doto',monospace;letter-spacing:.02em}
+.clock b{color:var(--red);animation:blink 2s steps(1) infinite;font-weight:900}
+@keyframes blink{50%{opacity:0}}
+.date{font-size:20px;font-weight:500}
+.prog{display:flex;flex-wrap:wrap;gap:6px}
+.prog i{width:14px;height:14px;border-radius:50%;background:var(--off)}
+.prog i.on{background:var(--ink)}.prog i.now{background:var(--red)}
+.next{background:var(--red);border-color:var(--red);color:#fff}.next .lbl,.next .meta{color:rgba(255,255,255,.82)}.next .code{font:900 clamp(48px,7vw,76px)/1 'Doto',monospace;margin:14px 0 6px}.next .count{background:#fff;color:#111}.next .empty{color:#fff}
+.big{font:900 40px/1 'Doto',monospace}
+.meta{color:var(--mute);font-size:15px}
+.count{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:var(--soft);border-radius:999px;padding:8px 16px;font-weight:500}
+/* rows */
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.when{font:700 13px/1.5 'Space Mono',monospace;white-space:nowrap;color:var(--mute);min-width:5.5em}
+.tag{display:inline-flex;align-items:center;gap:6px;font:500 13px 'IBM Plex Sans Thai',system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.r{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.tag.k{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{color:var(--mute);padding:14px 0}
+.list .tag{white-space:normal}
+/* week grid */
+.wkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wkbar .big{min-width:3ch;text-align:center;color:var(--red)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;min-height:170px;display:flex;flex-direction:column;gap:10px}
+.day.today{border-color:var(--red);box-shadow:0 0 0 1px var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}.day.today .dn .dt{color:var(--red)}
+.day.wkend{opacity:.7}
+.dn{display:flex;justify-content:space-between;align-items:baseline}
+.dn .dt{font-size:30px}
+.blk{border-radius:14px;padding:10px 12px;background:var(--soft);font-size:14px;line-height:1.4}
+.blk b{font:700 14px 'Space Mono',monospace;display:block}
+.blk.holiday{background:var(--red);color:#fff}.blk.holiday b{text-decoration-color:#fff!important}.blk.cancel{background:transparent;border:1.5px dashed var(--red);color:var(--red)}
+.blk.holiday b,.blk.cancel b{text-decoration:line-through;text-decoration-color:var(--red)}
+.blk.makeup{background:var(--ink);color:var(--bg)}
+.blk.exam{border:1.5px solid var(--ink);background:transparent}
+.hol{font-size:13px;color:var(--red);line-height:1.35}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font:400 13px 'Space Mono','IBM Plex Sans Thai',monospace;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{white-space:nowrap;font-family:'Space Mono',monospace;font-size:14px}
+/* dashboard dots */
+.fbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.crow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px 26px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .dt{font-size:34px}.crow:hover .dt{color:var(--red)}
+.dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.d{width:36px;height:36px;border-radius:50%;border:0;padding:0;background:var(--off);color:var(--ink);cursor:pointer;position:relative;flex:none;display:grid;place-items:center;font:700 13px/1 'Space Mono',monospace}
+.d.past{color:var(--bg)}.d.holiday{color:#fff}.d.cancel{color:var(--red)}
+.mo{font:700 13px 'Space Mono','IBM Plex Sans Thai',monospace;color:var(--red);padding:0 2px 0 6px;flex:none}.mo:first-child{padding-left:0}
+.d.past{background:var(--ink)}
+.d.holiday{background:var(--red)}
+.d.cancel{background:transparent;box-shadow:inset 0 0 0 3px var(--red)}
+.d.exam{border-radius:8px;background:transparent;box-shadow:inset 0 0 0 3px var(--ink)}
+.d.exam.past{background:var(--ink)}
+.d.makeup{background:transparent;box-shadow:inset 0 0 0 3px var(--ink)}
+.d.makeup{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 6px var(--card)}
+.d.now{outline:2px solid var(--red);outline-offset:3px}
+.d.sm{width:16px;height:16px;cursor:default}.d.sm.cancel,.d.sm.exam,.d.sm.makeup{box-shadow:inset 0 0 0 2px var(--red)}
+.d.sm.exam{box-shadow:inset 0 0 0 2px var(--ink);border-radius:5px}.d.sm.makeup{box-shadow:inset 0 0 0 2px var(--ink)}
+.dinfo{margin-top:12px;font-size:15px;min-height:1.6em}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute)}
+.stats b{color:var(--ink);font-family:'Space Mono',monospace}.stats span:first-child b{color:var(--red)}
+.warn{color:var(--red)}
+/* materials */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ccard{text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:220px;transition:transform .2s}
+.ccard:hover{transform:translateY(-3px);border-color:var(--red)}.ccard:hover .dt{color:var(--red)}
+.ccard .dt{font-size:44px}
+.ccard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.arrow{width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font-size:20px}
+.wk{scroll-margin-top:140px}
+.wk+.wk{margin-top:16px}
+.wkh{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap}
+.wkh .dt{font-size:22px;color:var(--red)}
+.body h4{font-size:16px;margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.body h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.body ul{margin:0;padding-inline-start:22px}.body li{margin:3px 0}
+.body p{margin:6px 0}
+.print-head{display:none}
+.note{position:relative}
+.note.pin{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.note p{margin:8px 0 0;white-space:pre-line}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,80px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.foot{color:var(--mute);font-size:13px;padding-block:10px 40px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.banner{display:flex;gap:10px;align-items:center;font-size:14px;padding:10px 16px;border:1px dashed var(--red);border-radius:16px;margin-bottom:16px;background:var(--card)}
+@media(max-width:980px){.s4,.s5,.s7{grid-column:span 6}.s4:last-child{grid-column:span 12}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.crow{grid-template-columns:minmax(0,1fr)}
+.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}.day.none{display:none}.hero{min-height:0}.card{padding:18px;border-radius:22px}.d{width:32px;height:32px;font-size:12px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.clock b{animation:none}.ccard,.toast{transition:none}}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff;color:#000;font-size:11pt}
+.top,.foot,.noprint,.toast,.banner{display:none!important}
+main{padding:0}
+body[data-print] main>*:not(.wks){display:none}
+body[data-print] .wk:not(.pick){display:none}
+.card{border:0;border-radius:0;padding:0 0 10pt;background:none}
+.wk+.wk{border-top:1pt solid #999;padding-top:10pt}
+.print-head{display:block;border-bottom:2pt solid #000;padding-bottom:6pt;margin-bottom:12pt}
+.print-head .dt{font-size:26pt}
+.body h4::before{background:#000}
+h3{break-after:avoid}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap top-in">
+  <a class="brand" href="#home"><span class="b1">KHWANCHAI<i>.</i></span><span class="b2">ห้องเรียน อ.ขวัญใจ · GMD SSRU</span></a>
+  <label class="termbox"><span class="lbl">ภาคเรียน</span><select id="term" aria-label="เลือกภาคเรียน"></select></label>
+ </div>
+ <nav class="wrap nav" id="nav" aria-label="เมนูหลัก">
+  <a href="#home">วันนี้</a><a href="#schedule">ตารางเรียน</a><a href="#dash">แดชบอร์ด</a><a href="#materials">สื่อการสอน</a><a href="#notes">โน้ตถึงนักศึกษา</a>
+ </nav>
+</header>
+<main class="wrap" id="app"><div class="card"><span class="lbl"><i class="rd"></i>กำลังโหลดข้อมูล…</span></div></main>
+<footer class="wrap foot" id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ===== ตั้งค่า: ใส่ ID ของ Google Sheet ตรงนี้ (เว้นว่าง = ใช้ข้อมูลตัวอย่าง) ===== */
+const CONFIG={
+ SHEET_ID:'1JniMXO-6r_qhNkboTKJkjEHb1_hSWwKqxr8KdBLVkws',
+ TEACHER:'ผศ.ดร.ขวัญใจ สุขก้อน',
+ ORG:'สาขาวิชาการออกแบบกราฟิกและมัลติมีเดีย คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยราชภัฏสวนสุนันทา',
+ TABS:['settings','courses','holidays','cancel','materials','notes']
+};
+const DEMO=/*DEMO*/null;
+const PREVIEW=!!DEMO&&window.self!==window.top&&!/github\.io$/.test(location.hostname);
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOW=new Date();
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const TODAY=iso(NOW);
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const fmt=(d,o)=>d.toLocaleDateString('th-TH',o||{day:'numeric',month:'short'});
+const fmtL=d=>fmt(d,{weekday:'short',day:'numeric',month:'short',year:'2-digit'});
+const DAYS={'จ':1,'จันทร์':1,'mon':1,'monday':1,'อ':2,'อังคาร':2,'tue':2,'tuesday':2,'พ':3,'พุธ':3,'wed':3,'wednesday':3,'พฤ':4,'พฤหัส':4,'พฤหัสบดี':4,'thu':4,'thursday':4,'ศ':5,'ศุกร์':5,'fri':5,'friday':5,'ส':6,'เสาร์':6,'sat':6,'saturday':6,'อา':7,'อาทิตย์':7,'sun':7,'sunday':7};
+const DNAME=['','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'];
+const dayN=v=>{v=String(v||'').trim().toLowerCase().replace(/\.$/,'');return DAYS[v]||(+v>=1&&+v<=7?+v:0)};
+const sec=s=>{s=String(s||'').trim();return /^\d+$/.test(s)?s.padStart(3,'0'):s};
+const yes=v=>/^(true|yes|1|y|ใช่|x|✓)$/i.test(String(v||'').trim());
+function pd(s){if(!s)return null;s=String(s).trim();let m,y,mo,d;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)){y=+m[1];mo=+m[2];d=+m[3]}
+ else if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)){d=+m[1];mo=+m[2];y=+m[3]}else return null;
+ if(y>2400)y-=543;return new Date(y,mo-1,d,12)}
+const hm=(d,t)=>{const m=String(t||'').match(/(\d{1,2})[:.](\d{2})/);const x=new Date(d);x.setHours(m?+m[1]:8,m?+m[2]:0,0,0);return x};
+function csv(t){const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!='\r')f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}
+ const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+ return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??'').trim()])))}
+function md(s){const out=[];let ul=false;const il=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ for(let line of String(s||'').split(/\r?\n/)){line=line.trim();
+  if(/^[-•*]\s+/.test(line)){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+il(line.replace(/^[-•*]\s+/,''))+'</li>');continue}
+  if(ul){out.push('</ul>');ul=false}
+  if(!line)continue;
+  out.push(/^#+\s/.test(line)?'<h4>'+il(line.replace(/^#+\s/,''))+'</h4>':'<p>'+il(line)+'</p>')}
+ if(ul)out.push('</ul>');return out.join('')}
+const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+
+let D=null,DEMO_ON=false,LOADED='',S=null,wkSel=0,cf='ALL';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+async function load(){
+ if(CONFIG.SHEET_ID){
+  try{
+   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),10000);
+   const res=await Promise.all(CONFIG.TABS.map(t=>fetch(`https://docs.google.com/spreadsheets/d/${encodeURIComponent(CONFIG.SHEET_ID)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(t)}`,{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.text()})));
+   clearTimeout(tm);D={};CONFIG.TABS.forEach((t,i)=>D[t]=csv(res[i]));LOADED=new Date();return;
+  }catch(e){if(!PREVIEW){D=null;DEMO_ON='fail';return}}
+ }
+ DEMO_ON='demo';D=JSON.parse(JSON.stringify(DEMO));
+}
+
+function build(termName){
+ const terms=D.settings.filter(t=>t.term&&pd(t.start)&&pd(t.end));
+ const t=terms.find(x=>x.term===termName)||terms.find(x=>yes(x.current))||terms[0];
+ if(!t)return null;
+ const st=pd(t.start),en=pd(t.end),mon=add(st,-((st.getDay()+6)%7));
+ const nW=Math.ceil(((en-mon)/864e5+1)/7);
+ const weekOf=d=>Math.floor((d-mon)/864e5/7)+1;
+ const inT=d=>d&&d>=add(st,-1)&&d<=add(en,1);
+ const hol=new Map();for(const h of D.holidays){const d=pd(h.date);if(d)hol.set(iso(d),h.name||'วันหยุด')}
+ const cx=D.cancel.map(x=>({...x,code:String(x.code||'').trim().toUpperCase(),secs:String(x.sec||'').split(/[,\s/]+/).filter(Boolean).map(sec),d:pd(x.date),md:pd(x.makeup_date)})).filter(x=>x.d&&inT(x.d));
+ const match=(x,c)=>(x.code==='ALL'||x.code===c.code.toUpperCase())&&(!x.secs.length||x.secs.includes(c.sec));
+ const courses=D.courses.filter(c=>c.term===t.term&&c.code).map(c=>({...c,code:c.code.trim(),sec:sec(c.sec),dn:dayN(c.day)})).filter(c=>c.dn);
+ courses.sort((a,b)=>a.dn-b.dn||String(a.start).localeCompare(String(b.start)));
+ const all=[];
+ for(const c of courses){c.key=c.code+'-'+c.sec;c.time=`${c.start}–${c.end}`;c.ss=[];
+  for(let w=1;w<=nW;w++){const d=add(mon,(w-1)*7+c.dn-1);if(d<st||d>en)continue;const k=iso(d);
+   const x=cx.find(x=>iso(x.d)===k&&match(x,c));
+   let type='class',why='เรียนตามปกติ';
+   if(hol.has(k)){type='holiday';why=hol.get(k)}
+   else if(x){type='cancel';why=x.reason||'งดคลาส'}
+   else if(w==+t.midterm_week){type='exam';why='สัปดาห์สอบกลางภาค'}
+   else if(w==+t.final_week){type='exam';why='สัปดาห์สอบปลายภาค'}
+   c.ss.push({w,d,k,type,why,c,time:c.time,room:c.room,mk:x&&x.md?{d:x.md,time:x.makeup_time||c.time}:null})}
+  for(const x of cx.filter(x=>match(x,c)&&x.md)){c.ss.push({w:weekOf(x.md),d:x.md,k:iso(x.md),type:'makeup',why:'สอนชดเชย (แทน '+fmt(x.d)+')',c,time:x.makeup_time||c.time,room:x.makeup_room||c.room})}
+  c.ss.sort((a,b)=>a.d-b.d);
+  for(const s of c.ss){const [a,b]=String(s.time).split(/[–-]/);s.startAt=hm(s.d,a);s.endAt=hm(s.d,b||a);s.past=s.k<TODAY;s.today=s.k===TODAY;all.push(s)}
+  const off=c.ss.filter(s=>s.type==='holiday'||s.type==='cancel');
+  c.st={done:c.ss.filter(s=>s.past&&(s.type==='class'||s.type==='makeup')).length,
+   plan:c.ss.filter(s=>s.type==='class'||s.type==='makeup').length,
+   off:off.length,mk:c.ss.filter(s=>s.type==='makeup').length,wait:off.filter(s=>!s.mk).length}}
+ all.sort((a,b)=>a.startAt-b.startAt);
+ const g=new Map();
+ for(const s of all.filter(s=>s.type==='holiday'||s.type==='cancel')){const id=s.k+s.why;if(!g.has(id))g.set(id,{k:s.k,d:s.d,type:s.type,why:s.why,items:[]});g.get(id).items.push(s)}
+ const offs=[...g.values()];
+ const cur=TODAY<iso(st)?0:TODAY>iso(en)?nW+1:weekOf(pd(TODAY));
+ const codes=[...new Set(courses.map(c=>c.code))];
+ const notes=D.notes.filter(n=>{const c=String(n.code||'ALL').trim().toUpperCase();return c==='ALL'||codes.some(x=>x.toUpperCase()===c)}).map(n=>({...n,code:String(n.code||'ALL').trim().toUpperCase(),d:pd(n.date),pin:yes(n.pin)})).sort((a,b)=>(b.pin-a.pin)||((b.d||0)-(a.d||0)));
+ const mats=D.materials.filter(m=>m.term===t.term).map(m=>({...m,code:String(m.code||'').trim(),week:+m.week||0})).sort((a,b)=>a.week-b.week);
+ return {t,terms,st,en,mon,nW,cur,courses,codes,all,offs,hol,notes,mats,weekOf}
+}
+
+const label=s=>s.type==='class'?(s.past?'เรียนแล้ว':'เรียนตามปกติ'):s.type==='holiday'?'หยุด: '+s.why:s.type==='cancel'?'งดคลาส: '+s.why:s.why;
+function until(s){const ms=s.startAt-new Date();if(ms<=0)return 'กำลังเรียนอยู่ตอนนี้';
+ const m=Math.round(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+ return 'อีก '+(d?`${d} วัน ${h} ชม.`:h?`${h} ชม. ${mi} นาที`:`${mi} นาที`)}
+const clock=()=>{const n=new Date();return `${String(n.getHours()).padStart(2,'0')}<b>:</b>${String(n.getMinutes()).padStart(2,'0')}`};
+const courseName=code=>(S.courses.find(c=>c.code===code)||{}).name||'';
+const noteCard=n=>`<article class="card note ${n.pin?'pin':''}"><div class="lbl">${n.pin?'<i class="rd"></i>ปักหมุด · ':''}${n.d?esc(fmtL(n.d)):''} · ${n.code==='ALL'?'ทุกวิชา':esc(n.code)}</div><h3 style="margin-top:8px">${esc(n.title)}</h3>${n.body?`<p>${esc(n.body)}</p>`:''}</article>`;
+
+const fbar=()=>`<div class="fbar noprint" role="group" aria-label="กรองรายวิชา">${['ALL',...S.codes.map(c=>c.toUpperCase())].map(c=>`<button class="pill ${cf===c?'on':''}" data-nf="${esc(c)}" aria-pressed="${cf===c}">${c==='ALL'?'ทุกวิชา':esc(c)}</button>`).join('')}</div>`;
+const okC=c=>cf==='ALL'||c.code.toUpperCase()===cf;
+function vHome(){
+ const nx=S.all.find(s=>['class','makeup','exam'].includes(s.type)&&s.endAt>new Date());
+ const td=S.all.filter(s=>s.today);const todayHol=S.hol.get(TODAY);
+ const offs=S.offs.filter(o=>o.k>=TODAY).slice(0,4);
+ const pro=S.cur===0?`อีก ${Math.ceil((S.st-pd(TODAY))/864e5)} วันเปิดภาคเรียน ${esc(S.t.term)}`:S.cur>S.nW?`ภาคเรียน ${esc(S.t.term)} จบแล้ว`:`สัปดาห์ที่ ${S.cur} จาก ${S.nW} · ภาคเรียน ${esc(S.t.term)}`;
+ return `<section class="grid">
+ <article class="card hero s7"><div class="lbl"><i class="rd"></i>${esc(fmt(NOW,{weekday:'long'}))}</div>
+  <div><div class="clock" id="clock" aria-label="เวลา">${clock()}</div><div class="date">${esc(fmt(NOW,{day:'numeric',month:'long',year:'numeric'}))}</div></div>
+  <div><div class="prog" aria-hidden="true">${Array.from({length:S.nW},(_,i)=>`<i class="${i+1<S.cur?'on':i+1===S.cur?'now':''}"></i>`).join('')}</div><div class="lbl" style="margin-top:10px">${pro}</div></div></article>
+ <article class="card next s5"><div class="lbl">คลาสถัดไป · NEXT CLASS</div>${nx?`
+  <div class="code">${esc(nx.c.code)}</div><h3>${esc(nx.c.name)}</h3>
+  <p class="meta">${esc(DNAME[(nx.d.getDay()+6)%7+1])} ${esc(fmt(nx.d,{day:'numeric',month:'long'}))} · <span class="mono">${esc(nx.time)}</span><br>กลุ่ม ${esc(nx.c.sec)}${nx.room?' · '+esc(nx.room):''}${nx.type!=='class'?' · '+esc(nx.why):''}</p>
+  <div class="count"><i class="rd"></i>${esc(until(nx))}</div>`:'<p class="empty">ไม่มีคลาสที่เหลือในภาคเรียนนี้</p>'}</article>
+ <article class="card s4"><div class="lbl">วันนี้ · TODAY</div>${todayHol?`<p class="hol" style="margin-top:12px">● ${esc(todayHol)}</p>`:''}
+  ${td.length?`<ul class="list">${td.map(s=>`<li><span class="when">${esc(s.time.split(/[–-]/)[0])}</span><div><b>${esc(s.c.code)}</b> กลุ่ม ${esc(s.c.sec)}<br><span class="tag ${s.type==='holiday'||s.type==='cancel'?'r':''}">${esc(label(s))}</span></div></li>`).join('')}</ul>`:'<p class="empty">วันนี้ไม่มีคลาส</p>'}</article>
+ <article class="card s4"><div class="lbl">วันหยุด/งดคลาสที่จะถึง</div>${offs.length?`<ul class="list">${offs.map(o=>`<li><span class="when">${esc(fmt(o.d))}</span><div>${esc(o.why)}<br>${o.items.map(s=>`<span class="tag ${o.type==='cancel'?'r':''}">${esc(s.c.code)}·${esc(s.c.sec)}</span>`).join(' ')}</div></li>`).join('')}</ul><p style="margin:12px 0 0"><a href="#dash">ดูทั้งเทอม →</a></p>`:'<p class="empty">ไม่มีวันหยุดที่ตรงกับวันเรียนแล้ว</p>'}</article>
+ <article class="card s4"><div class="lbl">โน้ตล่าสุด</div>${S.notes.length?`<ul class="list">${S.notes.slice(0,3).map(n=>`<li><span class="when">${n.pin?'<i class="rd"></i>':esc(n.d?fmt(n.d):'')}</span><div><b>${esc(n.title)}</b><br><span class="meta">${n.code==='ALL'?'ทุกวิชา':esc(n.code)}</span></div></li>`).join('')}</ul><p style="margin:12px 0 0"><a href="#notes">อ่านทั้งหมด →</a></p>`:'<p class="empty">ยังไม่มีโน้ต</p>'}</article>
+ </section>`}
+
+function vSchedule(){
+ if(!wkSel)wkSel=Math.min(Math.max(S.cur,1),S.nW);
+ const days=Array.from({length:7},(_,i)=>add(S.mon,(wkSel-1)*7+i));
+ const st=fmt(days[0]),en=fmt(days[6],{day:'numeric',month:'short',year:'numeric'});
+ const blk=s=>`<div class="blk ${s.type}"><b>${esc(s.c.code)}·${esc(s.c.sec)}</b><span class="mono">${esc(s.time)}</span><br>${s.type==='class'?esc(s.room||''):esc(label(s))}</div>`;
+ return `<div class="head"><div><h1>ตารางเรียน</h1><p class="sub">อัปเดตตามวันหยุดราชการ การงดคลาส และการสอนชดเชย</p></div>
+ <div class="wkbar noprint"><button class="pill" id="wp" aria-label="สัปดาห์ก่อน">←</button><div><div class="lbl">สัปดาห์ที่</div><div class="big">${String(wkSel).padStart(2,'0')}</div></div><button class="pill" id="wn" aria-label="สัปดาห์ถัดไป">→</button>${S.cur>=1&&S.cur<=S.nW&&wkSel!==S.cur?'<button class="pill" id="wt">สัปดาห์นี้</button>':''}</div></div>
+ ${fbar()}<div class="lbl">${esc(st)} – ${esc(en)}</div>
+ <div class="week">${days.map((d,i)=>{const k=iso(d);const ss=S.all.filter(s=>s.k===k&&okC(s.c));const h=S.hol.get(k);
+  return `<div class="day ${k===TODAY?'today':''} ${i>4?'wkend':''} ${!ss.length&&!h?'none':''}"><div class="dn"><span class="lbl">${esc(DNAME[i+1])}</span><span class="dt">${d.getDate()}</span></div>${h?`<div class="hol">● ${esc(h)}</div>`:''}${ss.map(blk).join('')}</div>`}).join('')}</div>
+ <section class="card" style="margin-top:20px"><div class="lbl">ตารางประจำภาคเรียน ${esc(S.t.term)}</div>
+ <table class="stack" style="margin-top:8px"><thead><tr><th>วัน</th><th>เวลา</th><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>กลุ่ม</th><th>ห้อง</th></tr></thead><tbody>
+ ${S.courses.filter(okC).map(c=>`<tr><td>${esc(DNAME[c.dn])}</td><td class="n">${esc(c.time)}</td><td class="n">${esc(c.code)}</td><td>${esc(c.name)}</td><td class="n">${esc(c.sec)}${c.cohort?' · รุ่น '+esc(c.cohort):''}</td><td>${esc(c.room)}</td></tr>`).join('')}</tbody></table></section>`}
+
+function vDash(){
+ const dot=s=>`<button class="d ${s.type} ${s.past?'past':''} ${s.today?'now':''}" data-k="${esc(s.c.key)}" data-i="${s.c.ss.indexOf(s)}" aria-label="${esc(`สัปดาห์ ${s.w} ${fmtL(s.d)} ${label(s)}`)}" title="${esc(`สัปดาห์ ${s.w} · ${fmtL(s.d)} · ${label(s)}`)}">${s.d.getDate()}</button>`;
+ const row=ss=>{let m=-1;return ss.map(s=>{const mm=s.d.getMonth();const lab=mm!==m?`<span class="mo">${esc(fmt(s.d,{month:'short'}))}</span>`:'';m=mm;return lab+dot(s)}).join('')};
+ const cs=S.courses.filter(okC),offs=S.offs.map(o=>({...o,items:o.items.filter(s=>okC(s.c))})).filter(o=>o.items.length);
+ return `<div class="head"><div><h1>แดชบอร์ดวันเรียน</h1><p class="sub">หนึ่งวงคือหนึ่งครั้งที่เรียน ตัวเลขคือวันที่ แตะวงเพื่อดูรายละเอียด</p></div>
+ <div class="legend"><span><i class="d sm past"></i>เรียนแล้ว</span><span><i class="d sm"></i>ยังไม่ถึง</span><span><i class="d sm holiday"></i>วันหยุด</span><span><i class="d sm cancel"></i>งดคลาส</span><span><i class="d sm makeup"></i>สอนชดเชย</span><span><i class="d sm exam"></i>สัปดาห์สอบ</span></div></div>
+ ${fbar()}<section class="card">${cs.map(c=>`<div class="crow"><div><div class="dt">${esc(c.code)}</div><div style="margin-top:6px">${esc(c.name)}</div><div class="meta">กลุ่ม ${esc(c.sec)} · ${esc(DNAME[c.dn])} <span class="mono">${esc(c.time)}</span></div></div>
+ <div><div class="dots">${row(c.ss)}</div>
+ <div class="dinfo" id="i-${esc(c.key)}" aria-live="polite"></div>
+ <div class="stats"><span>เรียนแล้ว <b>${c.st.done}/${c.st.plan}</b></span><span>หยุด/งด <b>${c.st.off}</b></span><span>ชดเชย <b>${c.st.mk}</b></span>${c.st.wait?`<span class="warn">รอประกาศสอนชดเชย <b>${c.st.wait}</b> ครั้ง</span>`:''}</div></div></div>`).join('')||'<p class="empty">ยังไม่มีรายวิชาในภาคเรียนนี้</p>'}</section>
+ <section class="card" style="margin-top:20px"><div class="lbl">วันหยุดและงดคลาสทั้งภาคเรียน</div>
+ ${offs.length?`<table class="stack" style="margin-top:8px"><thead><tr><th>วันที่</th><th>เหตุ</th><th>วิชาที่หยุด</th><th>สอนชดเชย</th></tr></thead><tbody>${offs.map(o=>`<tr><td class="n">${esc(fmtL(o.d))}</td><td><span class="tag ${o.type==='cancel'?'r':'k'}">${o.type==='cancel'?'งดคลาส':'วันหยุด'}</span> ${esc(o.why)}</td><td>${o.items.map(s=>`${esc(s.c.code)}·${esc(s.c.sec)}`).join(', ')}</td><td>${o.items.map(s=>s.mk?`<span class="mono">${esc(s.c.sec)}</span> ${esc(fmtL(s.mk.d))} <span class="mono">${esc(s.mk.time)}</span>`:`<span class="warn">${esc(s.c.sec)} รอประกาศ</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">ไม่มีวันหยุดที่ตรงกับวันเรียน</p>'}</section>`}
+
+function vMaterials(){
+ return `<div class="head"><div><h1>สื่อการสอน</h1><p class="sub">ชีทสรุปเนื้อหารายสัปดาห์ เปิดอ่านในมือถือหรือสั่งพิมพ์ได้</p></div></div>
+ <div class="cgrid">${S.codes.map(code=>{const cs=S.courses.filter(c=>c.code===code);const n=S.mats.filter(m=>m.code===code).length;
+ return `<a class="card ccard" href="#c-${esc(code.toLowerCase())}"><div class="lbl">${cs.map(c=>'กลุ่ม '+esc(c.sec)).join(' · ')}</div><div class="dt">${esc(code)}</div><div>${esc(cs[0].name)}<div class="meta">${esc(cs[0].name_en||'')}</div></div><div class="foot"><span class="tag">${n} ชีท</span><span class="arrow" aria-hidden="true">→</span></div></a>`}).join('')||'<p class="empty">ยังไม่มีรายวิชา</p>'}</div>`}
+
+function vCourse(code){
+ const cs=S.courses.filter(c=>c.code.toLowerCase()===code);if(!cs.length)return vMaterials();
+ const c=cs[0],ms=S.mats.filter(m=>m.code===c.code),ns=S.notes.filter(n=>n.code===c.code.toUpperCase());
+ const wkDate=w=>{const s=c.ss.find(s=>s.w===w&&s.type!=='makeup');return s?`${fmt(s.d)}${s.type==='holiday'||s.type==='cancel'?' · '+label(s):''}`:''};
+ return `<div class="head noprint"><div><p style="margin:0"><a href="#materials">← สื่อการสอนทั้งหมด</a></p><div class="dt" style="font-size:clamp(44px,8vw,72px);margin-top:10px">${esc(c.code)}</div><h1 style="font-size:26px;margin-top:6px">${esc(c.name)}</h1>
+ <p class="sub">${cs.map(x=>`กลุ่ม ${esc(x.sec)} · ${esc(DNAME[x.dn])} ${esc(x.time)}${x.room?' · '+esc(x.room):''}`).join('<br>')}</p></div>
+ ${ms.length?'<button class="pill on" data-print="all">พิมพ์ทุกชีท</button>':''}</div>
+ ${ns.length?`<div class="grid noprint" style="margin-bottom:16px">${ns.map(n=>`<div class="s6">${noteCard(n)}</div>`).join('')}</div>`:''}
+ <div class="wks">${ms.map((m,i)=>`<article class="card wk" id="w${m.week||i}">
+  <div class="print-head"><div class="dt">${esc(c.code)}</div><div>${esc(c.name)} · ภาคเรียน ${esc(S.t.term)} · ${esc(CONFIG.TEACHER)}</div></div>
+  <div class="wkh"><div><div class="dt">WEEK ${String(m.week).padStart(2,'0')}</div><h3 style="margin-top:8px">${esc(m.title)}</h3><div class="meta">${esc(wkDate(m.week))}</div></div>
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap">${safeUrl(m.link)?`<a class="pill" href="${esc(safeUrl(m.link))}" target="_blank" rel="noopener">เปิดสไลด์/ไฟล์</a>`:''}<button class="pill" data-print="w${m.week||i}">พิมพ์ชีทนี้</button></div></div>
+  <div class="body">${md(m.body)}</div></article>`).join('')||'<p class="card empty">ยังไม่มีชีทสรุปของวิชานี้</p>'}</div>`}
+
+function vNotes(){
+ const ns=S.notes.filter(n=>cf==='ALL'||n.code===cf||n.code==='ALL');
+ return `<div class="head"><div><h1>โน้ตถึงนักศึกษา</h1><p class="sub">ประกาศ งานที่ต้องเตรียม และเรื่องที่อาจารย์ฝากไว้</p></div></div>
+ ${fbar()}
+ <div class="grid">${ns.map(n=>`<div class="s6">${noteCard(n)}</div>`).join('')||'<p class="card empty s12">ยังไม่มีโน้ต</p>'}</div>`}
+
+function route(){
+ const h=(location.hash||'#home').slice(1);
+ const v=h.startsWith('c-')?'materials':(['home','schedule','dash','materials','notes'].includes(h)?h:'home');
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
+ delete document.body.dataset.print;
+ if(!S){$('#app').innerHTML=DEMO_ON==='fail'?'<div class="banner"><i class="rd"></i>โหลดข้อมูลจาก Google Sheet ไม่ได้ ลองรีเฟรชอีกครั้ง</div>':'<div class="card"><div class="lbl"><i class="rd"></i>ยังไม่มีข้อมูลภาคเรียน</div><p>อาจารย์เพิ่มแถวในแท็บ settings (ภาคเรียน วันเปิด–ปิดภาค) และรายวิชาในแท็บ courses แล้วเว็บจะแสดงผลทันที</p></div>';return}
+ $('#app').innerHTML=(DEMO_ON?`<div class="banner noprint"><i class="rd"></i>ตัวอย่างหน้าตาเว็บ (ข้อมูลสมมติ) เว็บจริงบน GitHub อ่านจาก Google Sheet</div>`:'')+
+  (h.startsWith('c-')?vCourse(h.slice(2)):v==='schedule'?vSchedule():v==='dash'?vDash():v==='materials'?vMaterials():v==='notes'?vNotes():vHome());
+ if(v==='home')window.scrollTo(0,0);
+}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='wp'){wkSel=Math.max(1,wkSel-1);route()}
+ else if(b.id==='wn'){wkSel=Math.min(S.nW,wkSel+1);route()}
+ else if(b.id==='wt'){wkSel=S.cur;route()}
+ else if(b.dataset.nf){cf=b.dataset.nf;store.set('cf',cf);route()}
+ else if(b.dataset.print){const p=b.dataset.print;document.body.dataset.print=p;
+  document.querySelectorAll('.wk').forEach(w=>w.classList.toggle('pick',p==='all'||w.id===p));
+  setTimeout(()=>{try{window.print()}catch(err){}},60);
+  if(window.self!==window.top)toast('ถ้าหน้าต่างพิมพ์ไม่ขึ้น กด Ctrl+P หรือ ⌘P')}
+ else if(b.classList.contains('d')&&b.dataset.k){const c=S.courses.find(c=>c.key===b.dataset.k),s=c&&c.ss[+b.dataset.i];if(!s)return;
+  const el=document.getElementById('i-'+c.key);if(el)el.textContent=`สัปดาห์ ${s.w} · ${fmtL(s.d)} · ${s.time} · ${label(s)}${s.mk?` → ชดเชย ${fmtL(s.mk.d)} ${s.mk.time}`:''}`}
+});
+$('#term').addEventListener('change',e=>{store.set('term',e.target.value);S=build(e.target.value);wkSel=0;if(!S.codes.some(c=>c.toUpperCase()===cf))cf='ALL';route()});
+window.addEventListener('hashchange',route);
+window.addEventListener('afterprint',()=>{delete document.body.dataset.print});
+setInterval(()=>{const c=$('#clock');if(c)c.innerHTML=clock()},15000);
+
+load().then(()=>{
+ S=D?build(store.get('term')):null;cf=store.get('cf')||'ALL';if(S&&cf!=='ALL'&&!S.codes.some(c=>c.toUpperCase()===cf))cf='ALL';
+ if(S){$('#term').innerHTML=S.terms.map(t=>`<option value="${esc(t.term)}" ${t.term===S.t.term?'selected':''}>${esc(t.term)}</option>`).join('')}
+ $('#foot').innerHTML=`<span>${esc(CONFIG.TEACHER)} · ${esc(CONFIG.ORG)}</span><span class="mono">${LOADED?'DATA '+esc(LOADED.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})):'DEMO DATA'}</span>`;
+ route();
+});
+}
+</script>
+</body>
+</html>
