@@ -437,7 +437,10 @@ document.addEventListener('click',e=>{
 $('#term').addEventListener('change',e=>{store.set('term',e.target.value);S=build(e.target.value);wkSel=0;calM=null;daySel=null;if(!S.codes.some(c=>c.toUpperCase()===cf))cf='ALL';route()});
 window.addEventListener('hashchange',route);
 window.addEventListener('afterprint',()=>{delete document.body.dataset.print});
-setInterval(()=>{const c=$('#clock');if(c)c.innerHTML=clock()},15000);
+const dayCheck=()=>{if(iso(new Date())!==TODAY)location.reload()};
+setInterval(()=>{dayCheck();const c=$('#clock');if(c)c.innerHTML=clock()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
+setInterval(()=>{if(!document.hidden&&CONFIG.SHEET_ID&&!DEMO_ON)location.reload()},30*60*1000);
 
 load().then(()=>{
  S=D?build(store.get('term')):null;cf=store.get('cf')||'ALL';if(S&&cf!=='ALL'&&!S.codes.some(c=>c.toUpperCase()===cf))cf='ALL';
