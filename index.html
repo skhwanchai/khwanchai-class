@@ -364,11 +364,11 @@ function vDash(){
 
 function vCal(){
  if(!calM){const t0=pd(TODAY),b=t0<S.st?S.st:t0>S.en?S.en:t0;calM=new Date(b.getFullYear(),b.getMonth(),1,12)}
- const y=calM.getFullYear(),mo=calM.getMonth(),dim=new Date(y,mo+1,0).getDate(),off=(calM.getDay()+6)%7,rows=Math.ceil((off+dim)/7);
+ const y=calM.getFullYear(),mo=calM.getMonth(),dim=new Date(y,mo+1,0).getDate(),off=calM.getDay(),rows=Math.ceil((off+dim)/7);
  const inM=k=>k.slice(0,7)===iso(calM).slice(0,7);
  if(!daySel||!inM(daySel))daySel=inM(TODAY)?TODAY:null;
  const g0=add(calM,-off),cells=[];
- for(let i=0;i<rows*7;i++){const d=add(g0,i),k=iso(d),ss=S.all.filter(s=>s.k===k&&okC(s.c)),h=S.hol.get(k),we=i%7>4;
+ for(let i=0;i<rows*7;i++){const d=add(g0,i),k=iso(d),ss=S.all.filter(s=>s.k===k&&okC(s.c)),h=S.hol.get(k),we=i%7===0||i%7===6;
   cells.push(`<button class="cd ${inM(k)?'':'out'} ${we?'we':''} ${h?'hol':''} ${k===TODAY?'today':''} ${k===daySel?'sel':''}" data-day="${k}" aria-label="${esc(fmtL(d)+(h?' '+h:'')+(ss.length?' มี '+ss.length+' คลาส':''))}">
   <span class="cn">${d.getDate()}</span>${h?`<span class="ch">${esc(h)}</span>`:''}${ss.map(s=>`<span class="cs ${s.type}" title="${esc(s.c.code+' '+s.c.sec+' · '+s.time+' · '+label(s))}">${esc(s.c.code)}·${esc(s.c.sec)}</span>`).join('')}
   <span class="cdots" aria-hidden="true">${ss.map(s=>`<i class="${s.type==='holiday'||s.type==='cancel'?'r':s.type==='makeup'?'o':''}"></i>`).join('')}</span></button>`)}
@@ -379,7 +379,7 @@ function vCal(){
  return `<div class="head"><div><h1>ปฏิทินรายเดือน</h1><p class="sub">แตะวันที่เพื่อดูรายละเอียด สีแดงคือวันหยุดและงดคลาส สีดำคือสอนชดเชย</p></div>
  <div class="calbar noprint"><button class="pill" data-mon="-1" aria-label="เดือนก่อน">←</button><div class="mname">${esc(fmt(calM,{month:'short'}))}</div><button class="pill" data-mon="1" aria-label="เดือนถัดไป">→</button>${inM(TODAY)?'':'<button class="pill" data-mon="0">เดือนนี้</button>'}</div></div>
  ${fbar()}<div class="lbl">${esc(fmt(calM,{month:'long',year:'numeric'}))}</div>
- <div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map((x,i)=>`<div class="hd ${i>4?'we':''}">${x}</div>`).join('')}${cells.join('')}</div>${det}`}
+ <div class="cal">${['อา','จ','อ','พ','พฤ','ศ','ส'].map((x,i)=>`<div class="hd ${i===0||i===6?'we':''}">${x}</div>`).join('')}${cells.join('')}</div>${det}`}
 
 function vMaterials(){
  return `<div class="head"><div><h1>สื่อการสอน</h1><p class="sub">ชีทสรุปเนื้อหารายสัปดาห์ เปิดอ่านในมือถือหรือสั่งพิมพ์ได้</p></div></div>
