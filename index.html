@@ -227,6 +227,7 @@ const DAYS={'จ':1,'จันทร์':1,'mon':1,'monday':1,'อ':2,'อัง
 const DNAME=['','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'];
 const dayN=v=>{v=String(v||'').trim().toLowerCase().replace(/\.$/,'');return DAYS[v]||(+v>=1&&+v<=7?+v:0)};
 const sec=s=>{s=String(s||'').trim();return /^\d+$/.test(s)?s.padStart(3,'0'):s};
+const codeOf=v=>{v=String(v||'').trim().toUpperCase();const m=v.match(/^[A-Z]{2,4}\s?\d{3,4}/);return m?m[0].replace(/\s/,''):v};
 const yes=v=>/^(true|yes|1|y|ใช่|x|✓)$/i.test(String(v||'').trim());
 function pd(s){if(!s)return null;s=String(s).trim();let m,y,mo,d;
  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)){y=+m[1];mo=+m[2];d=+m[3]}
@@ -272,9 +273,9 @@ function build(termName){
  const weekOf=d=>Math.floor((d-mon)/864e5/7)+1;
  const inT=d=>d&&d>=add(st,-1)&&d<=add(en,1);
  const hol=new Map();for(const h of D.holidays){const d=pd(h.date);if(d)hol.set(iso(d),h.name||'วันหยุด')}
- const cx=D.cancel.map(x=>({...x,code:String(x.code||'').trim().toUpperCase(),secs:String(x.sec||'').split(/[,\s/]+/).filter(Boolean).map(sec),d:pd(x.date),md:pd(x.makeup_date)})).filter(x=>x.d&&inT(x.d));
+ const cx=D.cancel.map(x=>({...x,code:codeOf(x.code),secs:String(x.sec||'').split(/[,\s/]+/).filter(Boolean).map(sec),d:pd(x.date),md:pd(x.makeup_date)})).filter(x=>x.d&&inT(x.d));
  const match=(x,c)=>(x.code==='ALL'||x.code===c.code.toUpperCase())&&(!x.secs.length||x.secs.includes(c.sec));
- const courses=D.courses.filter(c=>c.term===t.term&&c.code).map(c=>({...c,code:c.code.trim(),sec:sec(c.sec),dn:dayN(c.day)})).filter(c=>c.dn);
+ const courses=D.courses.filter(c=>c.term===t.term&&c.code).map(c=>({...c,code:codeOf(c.code),sec:sec(c.sec),dn:dayN(c.day)})).filter(c=>c.dn);
  courses.sort((a,b)=>a.dn-b.dn||String(a.start).localeCompare(String(b.start)));
  const all=[];
  for(const c of courses){c.key=c.code+'-'+c.sec;c.time=`${c.start}–${c.end}`;c.ss=[];
@@ -301,8 +302,8 @@ function build(termName){
  const offs=[...g.values()];
  const cur=TODAY<iso(st)?0:TODAY>iso(en)?nW+1:weekOf(pd(TODAY));
  const codes=[...new Set(courses.map(c=>c.code))];
- const notes=D.notes.filter(n=>{const c=String(n.code||'ALL').trim().toUpperCase();return c==='ALL'||codes.some(x=>x.toUpperCase()===c)}).map(n=>({...n,code:String(n.code||'ALL').trim().toUpperCase(),d:pd(n.date),pin:yes(n.pin)})).sort((a,b)=>(b.pin-a.pin)||((b.d||0)-(a.d||0)));
- const mats=D.materials.filter(m=>m.term===t.term).map(m=>({...m,code:String(m.code||'').trim(),week:+m.week||0})).sort((a,b)=>a.week-b.week);
+ const notes=D.notes.filter(n=>{const c=codeOf(n.code)||'ALL';return c==='ALL'||codes.some(x=>x.toUpperCase()===c)}).map(n=>({...n,code:codeOf(n.code)||'ALL',d:pd(n.date),pin:yes(n.pin)})).sort((a,b)=>(b.pin-a.pin)||((b.d||0)-(a.d||0)));
+ const mats=D.materials.filter(m=>m.term===t.term).map(m=>({...m,code:codeOf(m.code),week:+m.week||0})).sort((a,b)=>a.week-b.week);
  return {t,terms,st,en,mon,nW,cur,courses,codes,all,offs,hol,notes,mats,weekOf}
 }
 
