@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0b0b">
 <meta name="apple-mobile-web-app-title" content="ห้องเรียน">
-<meta name="description" content="ตารางเรียน ปฏิทิน วันหยุด สื่อการสอน และโน้ตถึงนักศึกษา ของ ผศ.ดร.ขวัญใจ สุขก้อน GMD SSRU">
+<meta name="description" content="ตารางเรียน ปฏิทิน วันหยุด เช็คคะแนนระหว่างภาค และโน้ตถึงนักศึกษา ของ ผศ.ดร.ขวัญใจ สุขก้อน GMD SSRU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -144,13 +144,42 @@ td.n{white-space:nowrap;font-family:'Space Mono',monospace;font-size:14px}
 .stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute)}
 .stats b{color:var(--ink);font-family:'Space Mono',monospace}.stats span:first-child b{color:var(--red)}
 .warn{color:var(--red)}
-/* materials */
+/* course cards */
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .ccard{text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:220px;transition:transform .2s}
 .ccard:hover{transform:translateY(-3px);border-color:var(--red)}.ccard:hover .dt{color:var(--red)}
 .ccard .dt{font-size:44px}
 .ccard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
 .arrow{width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font-size:20px}
+/* scores */
+.lock{max-width:440px}
+.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font:16px 'Space Mono',monospace;padding:0 14px;margin:6px 0 4px}
+.inp:focus{outline:2px solid var(--red);outline-offset:1px}
+.err{color:var(--red);font-size:14px;min-height:1.6em}
+.btn{width:100%;min-height:48px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 16px 'IBM Plex Sans Thai',sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.sit{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sit .n{font-family:'Doto',monospace;font-weight:900;font-size:32px;line-height:1;margin-top:10px}
+.sit .n small{font:13px 'Space Mono',monospace;color:var(--mute);margin-inline-start:2px}
+.sbar{display:flex;gap:5px;margin-top:10px}.sbar span{flex:1;display:flex;gap:2px}.sbar i{flex:1;height:6px;border-radius:3px;background:var(--off)}.sbar i.on{background:var(--red)}
+.shd{display:grid;grid-template-columns:52px minmax(0,1fr) auto 70px;gap:12px;padding:6px;font:12px 'Space Mono',monospace;color:var(--mute)}
+.srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto 70px;gap:12px;align-items:center;width:100%;padding:12px 6px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.srow:hover,.srow[aria-expanded=true]{background:var(--soft)}
+.srow:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.sdots{display:flex;gap:3px}.sdots i{width:8px;height:8px;border-radius:50%;background:var(--off)}.sdots i.on{background:var(--ink)}
+.num{font-family:'Doto',monospace;font-weight:900;font-size:24px;line-height:1;text-align:end;white-space:nowrap}
+.num small{font:13px 'Space Mono',monospace}
+.sdet{padding:6px 6px 20px 70px;display:grid;gap:16px}
+.sdet h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.seg3 div{border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.4;background:var(--soft);border:1px solid var(--line)}
+.seg3 .ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg3 .miss{border-color:var(--red);color:var(--red);background:none}
+.exd{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.exd i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:12px 'Space Mono',monospace;font-style:normal;background:var(--off);color:var(--mute)}
+.exd i.full{background:var(--ink);color:var(--bg)}.exd i.part{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.exd i.miss{background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.oth{display:flex;flex-wrap:wrap;gap:8px}.oth div{border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px}.oth .miss{border-color:var(--red);color:var(--red)}
 .wk{scroll-margin-top:140px}
 .wk+.wk{margin-top:16px}
 .wkh{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap}
@@ -168,7 +197,7 @@ td.n{white-space:nowrap;font-family:'Space Mono',monospace;font-size:14px}
 .foot{color:var(--mute);font-size:13px;padding-block:10px 40px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 .banner{display:flex;gap:10px;align-items:center;font-size:14px;padding:10px 16px;border:1px dashed var(--red);border-radius:16px;margin-bottom:16px;background:var(--card)}
 @media(max-width:980px){.s4,.s5,.s7{grid-column:span 6}.s4:last-child{grid-column:span 12}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:720px){.cal{gap:4px}.cd{min-height:62px;padding:6px;border-radius:12px}.cn{font-size:17px}.cs,.ch{display:none}.cdots{display:flex}.cal .hd{font-size:12px}
+@media(max-width:720px){.sdots{display:none}.srow,.shd{grid-template-columns:44px minmax(0,1fr) 64px}.shd span:nth-child(3){display:none}.sdet{padding-left:6px}.seg3 div{padding:6px 8px;font-size:12px}.cal{gap:4px}.cd{min-height:62px;padding:6px;border-radius:12px}.cn{font-size:17px}.cs,.ch{display:none}.cdots{display:flex}.cal .hd{font-size:12px}
 .s4,.s5,.s6,.s7,.s8{grid-column:span 12}.crow{grid-template-columns:minmax(0,1fr)}
 .week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}.day.none{display:none}.hero{min-height:0}.card{padding:18px;border-radius:22px}.d{width:32px;height:32px;font-size:12px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
@@ -197,7 +226,7 @@ h3{break-after:avoid}
   <label class="termbox"><span class="lbl">ภาคเรียน</span><select id="term" aria-label="เลือกภาคเรียน"></select></label>
  </div>
  <nav class="wrap nav" id="nav" aria-label="เมนูหลัก">
-  <a href="#home">วันนี้</a><a href="#schedule">ตารางเรียน</a><a href="#calendar">ปฏิทิน</a><a href="#dash">แดชบอร์ด</a><a href="#materials">สื่อการสอน</a><a href="#notes">โน้ตถึงนักศึกษา</a>
+  <a href="#home">วันนี้</a><a href="#schedule">ตารางเรียน</a><a href="#calendar">ปฏิทิน</a><a href="#dash">แดชบอร์ด</a><a href="#scores">เช็คคะแนน</a><a href="#notes">โน้ตถึงนักศึกษา</a>
  </nav>
 </header>
 <main class="wrap" id="app"><div class="card"><span class="lbl"><i class="rd"></i>กำลังโหลดข้อมูล…</span></div></main>
@@ -210,7 +239,7 @@ const CONFIG={
  SHEET_ID:'1JniMXO-6r_qhNkboTKJkjEHb1_hSWwKqxr8KdBLVkws',
  TEACHER:'ผศ.ดร.ขวัญใจ สุขก้อน',
  ORG:'สาขาวิชาการออกแบบกราฟิกและมัลติมีเดีย คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยราชภัฏสวนสุนันทา',
- TABS:['settings','courses','holidays','cancel','materials','notes']
+ TABS:['settings','courses','holidays','cancel','notes']
 };
 const DEMO=/*DEMO*/null;
 const PREVIEW=!!DEMO&&window.self!==window.top&&!/github\.io$/.test(location.hostname);
@@ -303,8 +332,7 @@ function build(termName){
  const cur=TODAY<iso(st)?0:TODAY>iso(en)?nW+1:weekOf(pd(TODAY));
  const codes=[...new Set(courses.map(c=>c.code))];
  const notes=D.notes.filter(n=>{const c=codeOf(n.code)||'ALL';return c==='ALL'||codes.some(x=>x.toUpperCase()===c)}).map(n=>({...n,code:codeOf(n.code)||'ALL',d:pd(n.date),pin:yes(n.pin)})).sort((a,b)=>(b.pin-a.pin)||((b.d||0)-(a.d||0)));
- const mats=D.materials.filter(m=>m.term===t.term).map(m=>({...m,code:codeOf(m.code),week:+m.week||0})).sort((a,b)=>a.week-b.week);
- return {t,terms,st,en,mon,nW,cur,courses,codes,all,offs,hol,notes,mats,weekOf}
+ return {t,terms,st,en,mon,nW,cur,courses,codes,all,offs,hol,notes,weekOf}
 }
 
 const label=s=>s.type==='class'?(s.past?'เรียนแล้ว':'เรียนตามปกติ'):s.type==='holiday'?'หยุด: '+s.why:s.type==='cancel'?'งดคลาส: '+s.why:s.why;
@@ -382,24 +410,87 @@ function vCal(){
  ${fbar()}<div class="lbl">${esc(fmt(calM,{month:'long',year:'numeric'}))}</div>
  <div class="cal">${['อา','จ','อ','พ','พฤ','ศ','ส'].map((x,i)=>`<div class="hd ${i===0||i===6?'we':''}">${x}</div>`).join('')}${cells.join('')}</div>${det}`}
 
-function vMaterials(){
- return `<div class="head"><div><h1>สื่อการสอน</h1><p class="sub">ชีทสรุปเนื้อหารายสัปดาห์ เปิดอ่านในมือถือหรือสั่งพิมพ์ได้</p></div></div>
- <div class="cgrid">${S.codes.map(code=>{const cs=S.courses.filter(c=>c.code===code);const n=S.mats.filter(m=>m.code===code).length;
- return `<a class="card ccard" href="#c-${esc(code.toLowerCase())}"><div class="lbl">${cs.map(c=>'กลุ่ม '+esc(c.sec)).join(' · ')}</div><div class="dt">${esc(code)}</div><div>${esc(cs[0].name)}<div class="meta">${esc(cs[0].name_en||'')}</div></div><div class="foot"><span class="tag">${n} ชีท</span><span class="arrow" aria-hidden="true">→</span></div></a>`}).join('')||'<p class="empty">ยังไม่มีรายวิชา</p>'}</div>`}
+/* ===== เช็คคะแนน: ดึงจาก Apps Script ของชีตคะแนน (ลิงก์อยู่ในแท็บ settings คอลัมน์ score_api) ===== */
+const SC={},SQ={q:'',open:null};
+const scKey=code=>'sc-'+code.toLowerCase();
+const scApi=()=>safeUrl(S.t.score_api);
+const nv=x=>{x=String(x??'').trim().replace(/,/g,'');return x===''||isNaN(+x)?null:+x};
+const n1=x=>x==null?'–':(Math.round(x*10)/10).toFixed(1);
+const big=(x,mx)=>{if(x==null)return '–'+(mx?`<small>/${esc(mx)}</small>`:'');const [i,d]=n1(x).split('.');return `${i}<small>.${d}${mx?' /'+esc(mx):''}</small>`};
+async function scFetch(code,pass){
+ const st=SC[code]=SC[code]||{};st.busy=true;st.err='';
+ try{const r=await fetch(`${scApi()}?course=${encodeURIComponent(code)}&code=${encodeURIComponent(pass)}`);const j=await r.json();
+  if(j.ok){st.data=scParse(j);st.err='';store.set(scKey(code),pass)}
+  else{st.err=j.error;if(j.error==='code')store.set(scKey(code),'')}
+ }catch(e){st.err='net'}
+ st.busy=false;if(location.hash==='#s-'+code.toLowerCase())route()}
+function scParse(j){
+ const h=j.hdr.map(x=>String(x).trim()),mx=i=>nv(j.max[i]);
+ const A=new Map(),ex=[],oth=[];let exTot=-1,tot=-1;
+ h.forEach((x,i)=>{if(i<3||!x)return;let m;
+  if(m=x.match(/^ASSM\s*(\d+)\s*(.*)$/i)){const n=+m[1];if(!A.has(n))A.set(n,{n,parts:[],tot:-1});const g=A.get(n);
+   if(/^รวม/.test(m[2]))g.tot=i;else g.parts.push({i,label:m[2].replace(/\s*\/\s*\d+\s*$/,'')||('ส่วน '+(g.parts.length+1)),max:mx(i)})}
+  else if(/^(แบบฝึก|EX)\S*\s*รวม/i.test(x))exTot=i;
+  else if(m=x.match(/^(?:แบบฝึก|EX)\s*(\d+)$/i))ex.push({i,label:m[1],max:mx(i)});
+  else if(/^รวม/.test(x))tot=i;
+  else oth.push({i,label:x.replace(/\s*\/\s*\d+\s*$/,''),max:mx(i)})});
+ const rows=j.rows.map(r=>({no:String(r[0]).trim(),id:String(r[1]).trim(),name:String(r[2]).trim(),r}));
+ const gr=i=>rows.some(s=>nv(s.r[i])!=null);
+ const assm=[...A.values()].sort((a,b)=>a.n-b.n);
+ for(const g of assm){for(const p of g.parts)p.g=gr(p.i);g.g=g.parts.some(p=>p.g)||(g.tot>=0&&gr(g.tot))}
+ for(const e of ex)e.g=gr(e.i);for(const o of oth)o.g=gr(o.i);
+ const cols=[...assm.flatMap(g=>g.parts),...ex,...oth].filter(c=>c.g);
+ for(const s of rows){s.miss=cols.filter(c=>nv(s.r[c.i])==null).length;
+  s.tot=tot>=0?nv(s.r[tot]):null;if(s.tot==null&&cols.some(c=>nv(s.r[c.i])!=null))s.tot=0}
+ return {_max:j.max,sec:j.sec,at:new Date(j.at||Date.now()),assm,ex,exTot,oth,tot,totMax:tot>=0?(mx(tot)||100):100,rows}}
 
-function vCourse(code){
- const cs=S.courses.filter(c=>c.code.toLowerCase()===code);if(!cs.length)return vMaterials();
- const c=cs[0],ms=S.mats.filter(m=>m.code===c.code),ns=S.notes.filter(n=>n.code===c.code.toUpperCase());
- const wkDate=w=>{const s=c.ss.find(s=>s.w===w&&s.type!=='makeup');return s?`${fmt(s.d)}${s.type==='holiday'||s.type==='cancel'?' · '+label(s):''}`:''};
- return `<div class="head noprint"><div><p style="margin:0"><a href="#materials">← สื่อการสอนทั้งหมด</a></p><div class="dt" style="font-size:clamp(44px,8vw,72px);margin-top:10px">${esc(c.code)}</div><h1 style="font-size:26px;margin-top:6px">${esc(c.name)}</h1>
- <p class="sub">${cs.map(x=>`กลุ่ม ${esc(x.sec)} · ${esc(DNAME[x.dn])} ${esc(x.time)}${x.room?' · '+esc(x.room):''}`).join('<br>')}</p></div>
- ${ms.length?'<button class="pill on" data-print="all">พิมพ์ทุกชีท</button>':''}</div>
- ${ns.length?`<div class="grid noprint" style="margin-bottom:16px">${ns.map(n=>`<div class="s6">${noteCard(n)}</div>`).join('')}</div>`:''}
- <div class="wks">${ms.map((m,i)=>`<article class="card wk" id="w${m.week||i}">
-  <div class="print-head"><div class="dt">${esc(c.code)}</div><div>${esc(c.name)} · ภาคเรียน ${esc(S.t.term)} · ${esc(CONFIG.TEACHER)}</div></div>
-  <div class="wkh"><div><div class="dt">WEEK ${String(m.week).padStart(2,'0')}</div><h3 style="margin-top:8px">${esc(m.title)}</h3><div class="meta">${esc(wkDate(m.week))}</div></div>
-  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap">${safeUrl(m.link)?`<a class="pill" href="${esc(safeUrl(m.link))}" target="_blank" rel="noopener">เปิดสไลด์/ไฟล์</a>`:''}<button class="pill" data-print="w${m.week||i}">พิมพ์ชีทนี้</button></div></div>
-  <div class="body">${md(m.body)}</div></article>`).join('')||'<p class="card empty">ยังไม่มีชีทสรุปของวิชานี้</p>'}</div>`}
+function vScores(){
+ return `<div class="head"><div><h1>เช็คคะแนน</h1><p class="sub">คะแนนเก็บระหว่างภาคเรียน เลือกวิชาแล้วใส่รหัสคลาสรูมของกลุ่มตัวเอง</p></div></div>
+ <div class="cgrid">${S.codes.map(code=>{const cs=S.courses.filter(c=>c.code===code);const on=!!(SC[code]&&SC[code].data);
+ return `<a class="card ccard" href="#s-${esc(code.toLowerCase())}"><div class="lbl">${cs.map(c=>'กลุ่ม '+esc(c.sec)).join(' · ')}</div><div class="dt">${esc(code)}</div><div>${esc(cs[0].name)}<div class="meta">${esc(cs[0].name_en||'')}</div></div><div class="foot"><span class="tag ${on?'':'r'}">${on?'ดูคะแนนได้':'ใส่รหัสคลาสรูม'}</span><span class="arrow" aria-hidden="true">→</span></div></a>`}).join('')||'<p class="empty">ยังไม่มีรายวิชา</p>'}</div>`}
+
+function scList(d){
+ const q=SQ.q.trim().toLowerCase();
+ const per=d.totMax/25;
+ return d.rows.filter(s=>!q||s.no.includes(q)||s.name.toLowerCase().includes(q)||s.id.includes(q)).map(s=>{const lit=s.tot==null?0:Math.floor(s.tot/per+1e-9),op=SQ.open===s.no;
+ return `<button class="srow" data-sno="${esc(s.no)}" aria-expanded="${op}"><span class="mono">${esc(s.no)}</span><span>${esc(s.name)}${s.miss?` <span class="tag r">ค้าง ${s.miss}</span>`:''}</span><span class="sdots" aria-hidden="true">${Array.from({length:25},(_,k)=>`<i class="${k<lit?'on':''}"></i>`).join('')}</span><span class="num">${big(s.tot)}</span></button>${op?scDet(d,s):''}`}).join('')||'<p class="empty">ไม่พบชื่อหรือเลขที่นี้</p>'}
+
+function scDet(d,s){
+ const v=i=>nv(s.r[i]);
+ const assm=d.assm.map(g=>{
+  if(!g.g)return `<div><h4><span>ASSM ${g.n}</span><span class="meta">ยังไม่ตรวจ</span></h4></div>`;
+  return `<div><h4><span>ASSM ${g.n}</span><span class="mono">${g.tot>=0&&v(g.tot)!=null?n1(v(g.tot)):'–'} / ${esc(String(nv(scMax(d,g.tot))??15))}</span></h4><div class="seg3">${g.parts.map(p=>{const x=v(p.i);
+   return x!=null?`<div class="ok">${esc(p.label)}<br><b class="mono">${esc(s.r[p.i])}</b>${p.max?'/'+esc(p.max):''}</div>`:p.g?`<div class="miss">${esc(p.label)}<br>ยังไม่ส่ง</div>`:`<div>${esc(p.label)}<br><span class="meta">ยังไม่ตรวจ</span></div>`}).join('')}</div></div>`}).join('');
+ const ex=d.ex.length?`<div><h4><span>แบบฝึกหัด</span><span class="mono">${d.exTot>=0&&v(d.exTot)!=null?esc(s.r[d.exTot]):'–'} / ${esc(String(nv(scMax(d,d.exTot))??d.ex.reduce((a,e)=>a+(e.max||0),0)))}</span></h4><div class="exd">${d.ex.map(e=>{const x=v(e.i);
+  return `<i class="${x!=null?(e.max&&x>=e.max?'full':'part'):e.g?'miss':''}" title="แบบฝึก ${esc(e.label)}${x!=null?' · '+x+(e.max?'/'+e.max:''):e.g?' · ยังไม่ส่ง':' · ยังไม่ตรวจ'}">${x!=null?esc(s.r[e.i]):esc(e.label)}</i>`}).join('')}</div></div>`:'';
+ const oth=d.oth.length?`<div class="oth">${d.oth.map(o=>{const x=v(o.i);return `<div class="${x==null&&o.g?'miss':''}">${esc(o.label)} <b class="mono">${x!=null?esc(s.r[o.i]):o.g?'ยังไม่ส่ง':'–'}</b>${o.max?' / '+esc(o.max):''}</div>`}).join('')}</div>`:'';
+ return `<div class="sdet">${assm}${ex}${oth}</div>`}
+const scMax=(d,i)=>i>=0?d._max?.[i]:null;
+
+function vScore(code){
+ const cs=S.courses.filter(c=>c.code.toLowerCase()===code);if(!cs.length)return vScores();
+ const c=cs[0],C=c.code,st=SC[C]=SC[C]||{},back=`<p style="margin:0"><a href="#scores">← เลือกวิชาอื่น</a></p>`;
+ const top=`<div class="head"><div>${back}<div class="dt" style="font-size:clamp(44px,8vw,72px);margin-top:10px">${esc(C)}</div><h1 style="font-size:26px;margin-top:6px">${esc(c.name)}</h1></div>${st.data?'<button class="pill" data-sclear="'+esc(C)+'">ออกจากหน้าคะแนน</button>':''}</div>`;
+ if(!scApi())return top+`<section class="card lock"><div class="lbl"><i class="rd"></i>ยังไม่เปิดให้ดูคะแนน</div><p>อาจารย์ยังไม่ได้เปิดระบบเช็คคะแนนของภาคเรียนนี้</p></section>`;
+ const saved=store.get(scKey(C));
+ if(!st.data&&!st.busy&&!st.tried){st.tried=true;scFetch(C,saved||'')}
+ if(st.err==='course')return top+`<section class="card lock"><div class="lbl"><i class="rd"></i>ยังไม่เปิดให้ดูคะแนน</div><p>วิชานี้ยังไม่มีคะแนนให้ดูในตอนนี้</p></section>`;
+ if(!st.data){const msg={code:'รหัสคลาสรูมไม่ถูกต้อง',net:'เชื่อมต่อไม่ได้ ลองอีกครั้ง',tab:'ยังไม่พบตารางคะแนนของกลุ่มนี้',setup:'ระบบคะแนนยังตั้งค่าไม่ครบ'}[st.err]||'';
+  return top+`<form class="card lock" id="scform" data-c="${esc(C)}"><div class="lbl">คะแนนระหว่างภาค · ภาคเรียน ${esc(S.t.term)}</div><div class="dt" style="font-size:34px;margin:12px 0 16px">UNLOCK<span style="color:var(--red)">.</span></div>
+  <label for="scp" style="font-size:14px;color:var(--mute)">รหัสคลาสรูมของกลุ่มเรา</label><input id="scp" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="sce" ${st.busy?'disabled':''}>
+  <div class="err" id="sce" aria-live="polite">${st.busy&&st.tried&&!saved?'':esc(msg)}</div><button class="btn" ${st.busy?'disabled':''}>${st.busy?'กำลังโหลด…':'ดูคะแนนทั้งห้อง'}</button></form>`}
+ const d=st.data;
+ const items=[];
+ if(d.assm.length)items.push({k:'ASSM',g:d.assm.filter(g=>g.g).length,n:d.assm.length,bar:d.assm.map(g=>`<span>${g.parts.map(p=>`<i class="${p.g?'on':''}"></i>`).join('')}</span>`).join('')});
+ if(d.ex.length)items.push({k:'EX แบบฝึก',g:d.ex.filter(e=>e.g).length,n:d.ex.length,bar:`<span>${d.ex.map(e=>`<i class="${e.g?'on':''}"></i>`).join('')}</span>`});
+ for(const o of d.oth)items.push({k:o.label,g:o.g?1:0,n:1,bar:`<span><i class="${o.g?'on':''}"></i></span>`});
+ return top+`<section class="card"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+  <div><div class="lbl">${esc(C)}${d.sec?' กลุ่ม '+esc(d.sec):''} · ${d.rows.length} คน</div><div class="dt" style="font-size:38px;margin-top:10px">SCORES<span style="color:var(--red)">.</span></div></div>
+  <div class="lbl">ตรวจแล้ว · อัปเดต ${esc(d.at.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}))}</div></div>
+  <div class="sgrid">${items.map(t=>`<div class="sit"><div class="lbl">${esc(t.k)}</div><div class="n">${t.g}<small>/${t.n}</small></div><div class="sbar" aria-hidden="true">${t.bar}</div></div>`).join('')}</div>
+  <label for="sq" class="sr" style="position:absolute;left:-9999px">ค้นหาชื่อหรือเลขที่</label><input id="sq" class="inp" style="margin-top:18px" placeholder="ค้นหาชื่อ เลขที่ หรือรหัสนักศึกษา" value="${esc(SQ.q)}">
+  <div class="shd"><span>เลขที่</span><span>ชื่อ · แตะเพื่อดูรายละเอียด</span><span>สะสม (1 จุด = ${n1(d.totMax/25).replace(/\.0$/,'')} คะแนน)</span><span style="text-align:end">/ ${esc(d.totMax)}</span></div>
+  <div id="slist">${scList(d)}</div></section>`}
 
 function vNotes(){
  const ns=S.notes.filter(n=>cf==='ALL'||n.code===cf||n.code==='ALL');
@@ -409,12 +500,12 @@ function vNotes(){
 
 function route(){
  const h=(location.hash||'#home').slice(1);
- const v=h.startsWith('c-')?'materials':(['home','schedule','calendar','dash','materials','notes'].includes(h)?h:'home');
+ const v=h.startsWith('s-')||h.startsWith('c-')||h==='materials'?'scores':(['home','schedule','calendar','dash','scores','notes'].includes(h)?h:'home');
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
  delete document.body.dataset.print;
  if(!S){$('#app').innerHTML=DEMO_ON==='fail'?'<div class="banner"><i class="rd"></i>โหลดข้อมูลจาก Google Sheet ไม่ได้ ลองรีเฟรชอีกครั้ง</div>':'<div class="card"><div class="lbl"><i class="rd"></i>ยังไม่มีข้อมูลภาคเรียน</div><p>อาจารย์เพิ่มแถวในแท็บ settings (ภาคเรียน วันเปิด–ปิดภาค) และรายวิชาในแท็บ courses แล้วเว็บจะแสดงผลทันที</p></div>';return}
  $('#app').innerHTML=(DEMO_ON?`<div class="banner noprint"><i class="rd"></i>ตัวอย่างหน้าตาเว็บ (ข้อมูลสมมติ) เว็บจริงบน GitHub อ่านจาก Google Sheet</div>`:'')+
-  (h.startsWith('c-')?vCourse(h.slice(2)):v==='schedule'?vSchedule():v==='calendar'?vCal():v==='dash'?vDash():v==='materials'?vMaterials():v==='notes'?vNotes():vHome());
+  (h.startsWith('s-')?vScore(h.slice(2)):v==='schedule'?vSchedule():v==='calendar'?vCal():v==='dash'?vDash():v==='scores'?vScores():v==='notes'?vNotes():vHome());
  if(v==='home')window.scrollTo(0,0);
 }
 
@@ -435,6 +526,12 @@ document.addEventListener('click',e=>{
  else if(b.classList.contains('d')&&b.dataset.k){const c=S.courses.find(c=>c.key===b.dataset.k),s=c&&c.ss[+b.dataset.i];if(!s)return;
   const el=document.getElementById('i-'+c.key);if(el)el.textContent=`สัปดาห์ ${s.w} · ${fmtL(s.d)} · ${s.time} · ${label(s)}${s.mk?` → ชดเชย ${fmtL(s.mk.d)} ${s.mk.time}`:''}`}
 });
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.srow');if(r){const code=(location.hash.slice(3)||'').toUpperCase(),d=SC[code]&&SC[code].data;if(!d)return;SQ.open=SQ.open===r.dataset.sno?null:r.dataset.sno;$('#slist').innerHTML=scList(d);const nr=document.querySelector(`.srow[data-sno="${CSS.escape(r.dataset.sno)}"]`);if(nr)nr.focus();return}
+ const x=e.target.closest('[data-sclear]');if(x){const C=x.dataset.sclear;store.set(scKey(C),'');SC[C]={tried:true};SQ.open=null;route()}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='scform')return;e.preventDefault();const C=e.target.dataset.c,p=$('#scp').value.trim();if(!p){$('#sce').textContent='ใส่รหัสคลาสรูมก่อนนะ';return}SC[C]={tried:true,busy:true};route();scFetch(C,p)});
+document.addEventListener('input',e=>{if(e.target.id!=='sq')return;SQ.q=e.target.value;const code=location.hash.slice(3).toUpperCase(),d=SC[code]&&SC[code].data;if(d)$('#slist').innerHTML=scList(d)});
 $('#term').addEventListener('change',e=>{store.set('term',e.target.value);S=build(e.target.value);wkSel=0;calM=null;daySel=null;if(!S.codes.some(c=>c.toUpperCase()===cf))cf='ALL';route()});
 window.addEventListener('hashchange',route);
 window.addEventListener('afterprint',()=>{delete document.body.dataset.print});
